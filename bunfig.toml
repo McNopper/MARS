@@ -1,0 +1,7 @@
+[install]
+# The project has no dependencies; nothing is ever installed for it.
+auto = "disable"
+# Should an install ever happen, only packages published at least seven days
+# ago are considered (in seconds): a backstop against freshly published
+# malicious or unstable versions.
+minimumReleaseAge = 604800

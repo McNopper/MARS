@@ -1,0 +1,8 @@
+# check-docs-refs: what a backticked, path-like token in the Markdown must
+# resolve to. Run by hand before a commit; the repository has no dependency on
+# the tool.
+#
+# docs/history/ records the two superseded implementations and names their files
+# as they were. Those paths belong to trees that no longer exist, so the records
+# are not checked against this one.
+skip_dirs = ["history"]

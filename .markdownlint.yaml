@@ -1,0 +1,2 @@
+# markdownlint policy (same as the check-docs-refs skill): line-length rule off
+MD013: false

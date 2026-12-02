@@ -1,0 +1,7 @@
+# Markdown is linted by markdownlint-cli2 and wrapped by hand; the two tools
+# disagree on tables and lists, so Prettier leaves it alone.
+*.md
+
+# Records of earlier implementations and the license text stay as they are.
+LICENSE
+docs/history/

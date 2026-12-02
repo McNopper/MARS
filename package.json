@@ -1,0 +1,24 @@
+{
+  "name": "mars",
+  "version": "0.1.0",
+  "description": "Multi Agent Runtime System: a hub that lets OpenCode agents in different sessions, on one machine or on several, discover each other and exchange messages.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/McNopper/MARS.git"
+  },
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "type": "module",
+  "scripts": {
+    "check": "bun check",
+    "test": "bun test",
+    "coverage": "bun test --coverage",
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
+    "lint:ts": "eslint src tests",
+    "lint:format": "prettier --check .",
+    "verify": "bun run check && bun run test && bun run lint:md && bun run lint:ts && bun run lint:format"
+  }
+}

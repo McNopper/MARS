@@ -1,0 +1,19 @@
+# dependencies (this project installs none; never commit them)
+node_modules/
+
+# local hub configuration (machine-specific member lists)
+mars.json
+
+# environment files hold secrets
+.env
+.env.*
+!.env.example
+
+# test and tool output
+coverage/
+*.log
+.mars-config-*.json
+
+# OS
+Thumbs.db
+.DS_Store

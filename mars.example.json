@@ -1,0 +1,38 @@
+{
+  "hub": {
+    "hostname": "0.0.0.0",
+    "port": 9377
+  },
+  "members": [
+    {
+      "key": "192.168.1.20:4096",
+      "label": "build-server",
+      "platform": "windows",
+      "roots": ["C:\\repos"],
+      "harness": "opencode",
+      "opencode": { "url": "http://192.168.1.20:4096", "passwordEnv": "MARS_BUILD_SERVER_PASSWORD" }
+    },
+    {
+      "key": "192.168.1.21:4096",
+      "label": "laptop",
+      "platform": "wsl",
+      "roots": ["/home/dev/repos"],
+      "harness": "opencode",
+      "opencode": { "url": "http://192.168.1.21:4096", "passwordEnv": "MARS_LAPTOP_PASSWORD" }
+    }
+  ],
+  "admission": {
+    "mode": "allowlist",
+    "password": "required",
+    "joinPasswordEnv": "MARS_JOIN_PASSWORD",
+    "allow": ["192.168.1.20", { "ip": "192.168.1.21", "tokenEnv": "MARS_LAPTOP_JOIN_TOKEN" }],
+    "ignore": ["192.168.1.66"]
+  },
+  "limits": {
+    "inbound": { "max": 20, "windowMs": 60000 },
+    "perPair": { "max": 10, "windowMs": 60000 }
+  },
+  "discovery": {
+    "pollMs": 10000
+  }
+}

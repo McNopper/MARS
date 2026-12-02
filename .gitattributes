@@ -1,0 +1,11 @@
+# Text files are stored and checked out with LF endings on every platform,
+# whatever the machine's line-ending setting is. A formatter checks the working
+# tree, so the tree must match the repository. Scripts for Windows keep CRLF.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ico binary

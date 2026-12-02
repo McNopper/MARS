@@ -1,0 +1,33 @@
+# The gate, on every push and pull request: the same `bun run verify` that
+# AGENTS.md requires locally: type check, tests, Markdown lint, ESLint, and the
+# Prettier format check. The project has no dependencies, so nothing is
+# installed for the code itself; the three tools, which the development machine
+# has installed globally, are put in place the same way here.
+#
+# Actions are pinned to full commit hashes: a tag can be repointed by its
+# owner. To update, replace the hash with the commit the new release tag points
+# to and change the version in the comment.
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: bun run verify on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - name: Linters (the tools the gate uses locally)
+        run: npm install --global markdownlint-cli2@0.24.0 eslint@10 typescript-eslint@8 prettier@3
+      - name: Verify (type check, tests, Markdown lint, ESLint, Prettier)
+        run: bun run verify

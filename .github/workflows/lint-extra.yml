@@ -1,0 +1,24 @@
+# On request: dependency-cruiser over src/. The project-owned test
+# tests/import-direction.test.ts enforces the same import rules on every run,
+# so this is a confirmation with the standard tool, not a gate. It runs only
+# when asked and never blocks. Actions are pinned to full commit hashes, as in
+# ci.yml.
+name: lint (dependency-cruiser)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+      - name: dependency-cruiser
+        run: npm install --global dependency-cruiser@16
+      # A file pattern, not the bare directory: with a directory argument
+      # dependency-cruiser cruises nothing and passes vacuously.
+      - run: depcruise "src/**/*.ts" --config .dependency-cruiser.cjs
